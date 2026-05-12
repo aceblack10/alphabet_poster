@@ -1,0 +1,18 @@
+services:
+  alphabet-poster:
+    build:
+      context: .
+    container_name: alphabet-poster
+    restart: unless-stopped
+    networks:
+      br0:
+        ipv4_address: 192.168.50.53
+    environment:
+      ALPHABET_POSTER_OUTPUT_DIR: /rick_photos
+      POSTGRES_DSN: ${POSTGRES_DSN}
+    volumes:
+      - /mnt/user/data/media/Photos/Rick:/rick_photos
+
+networks:
+  br0:
+    external: true
